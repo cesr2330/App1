@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conversor Psi ↔ Bar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Conversor <span class="muted">psi ↔ bar</span></h1>
+    <p class="lead">Escribe un valor en cualquiera de los campos y la conversión se realiza automáticamente.</p>
+
+    <section class="converter" aria-labelledby="convTitle">
+      <h2 id="convTitle" class="sr-only">Conversión psi a bar y bar a psi</h2>
+
+      <form class="grid" autocomplete="off" onsubmit="return false;">
+        <div class="field">
+          <label for="psi">Psi</label>
+          <div class="input-row">
+            <input id="psi" inputmode="decimal" type="text" placeholder="ej. 150" aria-describedby="psiHelp" />
+            <button type="button" class="info-btn" data-for="psi" aria-label="Mostrar precisión psi">i</button>
+            <button type="button" class="copy-btn" data-for="psi" aria-label="Copiar valor psi">📋</button>
+          </div>
+          <small id="psiHelp" class="help">Ingresa presión en psi. Usa coma o punto decimal.</small>
+        </div>
+
+        <div class="field">
+          <label for="bar">Bar</label>
+          <div class="input-row">
+            <input id="bar" inputmode="decimal" type="text" placeholder="ej. 10" aria-describedby="barHelp" />
+            <button type="button" class="info-btn" data-for="bar" aria-label="Mostrar precisión bar">i</button>
+            <button type="button" class="copy-btn" data-for="bar" aria-label="Copiar valor bar">📋</button>
+          </div>
+          <small id="barHelp" class="help">Ingresa presión en bar. Usa coma o punto decimal.</small>
+        </div>
+      </form>
+
+      <div class="swap-row">
+        <button id="swapBtn" class="btn" aria-pressed="false" title="Intercambiar campos y valores">Intercambiar unidades</button>
+        <div id="announce" class="sr-only" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Factor usado: 1 psi = <strong>0.0689475729</strong> bar. Resultados mostrados con 3 decimales.</small>
+    </footer>
+  </main>
+
+  <!-- tooltip container (para precisión completa) -->
+  <div id="precisionPopup" class="precision-popup" role="dialog" aria-hidden="true"></div>
+
+  <!-- toast accesible para confirmación de copia -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
